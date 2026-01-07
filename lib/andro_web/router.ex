@@ -15,6 +15,8 @@ defmodule AndroWeb.Router do
 
   pipeline :api do
     plug :accepts, ["json"]
+    plug :fetch_session
+    plug :fetch_current_scope_for_user
   end
 
   scope "/", AndroWeb do
@@ -23,10 +25,10 @@ defmodule AndroWeb.Router do
     get "/", PageController, :home
   end
 
-  # Other scopes may use custom stacks.
-  # scope "/api", AndroWeb do
-  #   pipe_through :api
-  # end
+  scope "/api", AndroWeb do
+    pipe_through :api
+    resources "/dreams", DreamController, except: [:new, :edit]
+  end
 
   # Enable LiveDashboard and Swoosh mailbox preview in development
   if Application.compile_env(:andro, :dev_routes) do

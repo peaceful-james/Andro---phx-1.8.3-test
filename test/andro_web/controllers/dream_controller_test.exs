@@ -14,11 +14,7 @@ defmodule AndroWeb.DreamControllerTest do
   }
   @invalid_attrs %{name: nil, description: nil}
 
-  setup :register_and_log_in_user
-
-  setup %{conn: conn} do
-    {:ok, conn: put_req_header(conn, "accept", "application/json")}
-  end
+  setup :register_and_log_in_api_user
 
   describe "index" do
     test "lists all dreams", %{conn: conn} do

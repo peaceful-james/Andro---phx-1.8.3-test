@@ -16,7 +16,7 @@ defmodule AndroWeb.Router do
   pipeline :api do
     plug :accepts, ["json"]
     plug :fetch_session
-    plug :fetch_current_scope_for_user
+    plug :fetch_current_scope_for_api_user
   end
 
   scope "/", AndroWeb do
